@@ -127,9 +127,10 @@ def get_my_rides(
     """Return rides belonging to the current passenger or assigned to the current driver."""
     query = db.query(Ride).options(joinedload(Ride.passenger), joinedload(Ride.driver))
     if current_user.role == UserRole.PASSENGER.value:
-        rides = query.filter(Ride.passenger_id == current_user.id).order_by(Ride.created_at.asc()).all()
+        rides = query.filter(Ride.passenger_id == current_user.id).order_by(Ride.created_at.desc()).all()
     elif current_user.role == UserRole.DRIVER.value:
-        rides = query.filter(Ride.driver_id == current_user.id).order_by(Ride.created_at.asc()).all()
+        rides = query.filter(Ride.driver_id == current_user.id).order_by(Ride.created_at.desc()).all()
+
     else:
         rides = query.order_by(Ride.created_at.desc()).all()
     return [serialize_ride(r) for r in rides]
